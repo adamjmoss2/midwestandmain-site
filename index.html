@@ -314,6 +314,30 @@
     .steps { grid-template-columns: 1fr; gap: 30px; }
   }
 
+  /* ---------- Testimonials ---------- */
+  .testimonials { display: flex; flex-wrap: wrap; gap: 24px; }
+  .testimonial {
+    flex: 1 1 320px;
+    max-width: 640px;
+    margin: 0;
+    background: var(--cream);
+    border-top: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px 28px 24px;
+  }
+  .testimonial blockquote { margin: 0; }
+  .testimonial blockquote p {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .testimonial blockquote p::before { content: "\201C"; }
+  .testimonial blockquote p::after { content: "\201D"; }
+  .testimonial figcaption { margin-top: 18px; font-size: 0.95rem; color: var(--ink-soft); }
+  .testimonial figcaption strong { color: var(--ink); font-weight: 600; }
+
   /* ---------- About ---------- */
   .about-block {
     display: flex;
@@ -507,7 +531,24 @@
     </div>
   </section>
 
-  <section id="about" class="section-alt">
+  <section id="reviews" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What clients say</h2>
+      </div>
+      <div class="testimonials">
+        <!-- TO ADD A REVIEW: copy one <figure class="testimonial"> block below, paste it after the last one, and change the text and name. Cards wrap automatically. -->
+        <figure class="testimonial">
+          <blockquote>
+            <p>By asking great questions, he forced me to take a step back and evaluate how I spend my time. He then offered practical solutions focused on winning my time back. Adam has been great to work with and genuinely cares about me and the success of my business.</p>
+          </blockquote>
+          <figcaption><strong>Cory</strong>, Bike Central</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
     <div class="wrap">
       <div class="section-head">
         <h2>About</h2>
