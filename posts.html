@@ -522,6 +522,10 @@
     .js .reveal { transform: none; transition: opacity 0.6s ease; }
     .tier, .testimonial, .btn-primary, .btn-secondary, .btn-gold { transition: none; }
   }
+
+  .fb-frame { max-width: 500px; background: #fff; border-radius: 8px; overflow: hidden; }
+  .fb-frame iframe { display: block; width: 100%; max-width: 500px; border: none; overflow: hidden; }
+  .fb-frame noscript a, .fb-frame a { display: block; padding: 20px; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -623,6 +627,13 @@
         <div class="price-line"><span class="price">$300</span><span class="price-note">One-time payment &middot; 6 months of posts</span></div>
         <p class="sub">52 Facebook posts over 6 months, written for your business: 2 a week, ready to post.</p>
         <p>You fill out one short form. We build your posts from your website, Facebook Page, and Google Business Profile, plus the goals and services you tell us matter most. You add a photo and post. That is your whole job.</p>
+        <figure class="sample-post fb-embed">
+          <span class="sp-label">From our Facebook page</span>
+          <div class="fb-frame">
+            <iframe class="fb-iframe" title="A post from the Midwest and Main Facebook page" data-src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FMidwestAndMainLLC%2Fposts%2Fpfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl&show_text=true" width="500" height="736" loading="lazy" scrolling="no" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+            <noscript><a href="https://www.facebook.com/MidwestAndMainLLC/posts/pfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl" target="_blank" rel="noopener">See the post on Facebook</a></noscript>
+          </div>
+        </figure>
         <h3>What you get</h3>
         <ul>
           <li>52 Facebook posts over 6 months: ready-to-post captions, 2 posts a week, organized by month. You get them in two batches of 26. The first comes after your intake form. The second comes around week 13, after a short refresh form where you update prices, events, and seasonal changes.</li>
@@ -796,6 +807,18 @@
   } catch (err) {
     document.querySelectorAll('.reveal').forEach(function (e) { e.classList.remove('reveal'); });
   }
+})();
+</script>
+<script>
+(function () {
+  try {
+    var frames = document.querySelectorAll('.fb-iframe');
+    [].forEach.call(frames, function (f) {
+      var w = Math.max(350, Math.min(500, f.parentNode.clientWidth || 500));
+      f.setAttribute('height', w < 450 ? '800' : '736');
+      f.src = f.getAttribute('data-src') + '&width=' + w;
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
