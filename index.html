@@ -529,6 +529,38 @@
     .hero h1 { max-width: 20ch; }
   }
 
+
+  /* Work: three across */
+  .service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; border-top: none; }
+  .service-row { display: block; padding: 18px 0 0; border-bottom: none; border-top: 3px solid var(--denim); }
+  .service-row h3 { margin-bottom: 10px; font-size: 1.12rem; }
+  .service-row p { max-width: none; font-size: 0.98rem; }
+  @media (max-width: 820px) { .service-list { grid-template-columns: 1fr; gap: 26px; } }
+  .work-shots { margin-top: 48px; }
+
+  /* Reviews: rotating box (only when JavaScript is on) */
+  .testimonials.carousel { display: grid; max-width: 760px; }
+  .testimonials.carousel .testimonial {
+    grid-area: 1 / 1; max-width: none; padding: 34px 34px 28px;
+    opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+  .testimonials.carousel .testimonial.is-active { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+  .testimonials.carousel .testimonial:hover { transform: none; box-shadow: none; }
+  .t-controls { display: flex; align-items: center; gap: 14px; margin-top: 18px; max-width: 760px; }
+  .t-controls button {
+    font: inherit; cursor: pointer; color: var(--navy);
+    background: var(--cream); border: 1px solid var(--rule); border-radius: 50%;
+    width: 40px; height: 40px; line-height: 1; font-size: 1.1rem;
+  }
+  .t-controls button:hover { border-color: var(--gold); }
+  .t-dots { display: flex; gap: 4px; }
+  .t-dots button { width: 28px; height: 28px; border: none; background: none; position: relative; }
+  .t-dots button::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+    margin: -5px 0 0 -5px; border-radius: 50%; background: #cfc5ae;
+  }
+  .t-dots button[aria-current="true"]::after { background: var(--gold); }
+
   /* Work examples */
   .work-shots { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
   .work-card { margin: 0; max-width: 580px; }
@@ -673,23 +705,23 @@
       <div class="section-head reveal">
         <h2>What clients say</h2>
       </div>
-      <div class="testimonials">
-        <!-- TO ADD A REVIEW: copy one <figure class="testimonial reveal" style="--d:0.0s"> block below, paste it after the last one, and change the text and name. Cards wrap automatically. -->
-        <figure class="testimonial reveal" style="--d:0.1s">
+      <div class="testimonials reveal">
+        <!-- TO ADD A REVIEW: copy one <figure class="testimonial"> block below, paste it after the last one, and change the text and name. Cards wrap automatically. -->
+        <figure class="testimonial">
           <blockquote>
             <p>By asking great questions, he forced me to take a step back and evaluate how I spend my time. He then offered practical solutions focused on winning my time back. Adam has been great to work with and genuinely cares about me and the success of my business.</p>
           </blockquote>
           <figcaption><strong>Cory</strong>, Bike Central</figcaption>
         </figure>
 
- <figure class="testimonial reveal" style="--d:0.2s">
+ <figure class="testimonial">
    <blockquote>
      <p>I absolutely recommend working with Adam at Midwest and Main! If you are a local business owner who desires to keep up with your online presence but need help creating and managing consistent and professional content, then Midwest and Main is exactly who you need. Adam is professional, yet super easy to talk to. Our first no-pressure consultation was all that he needed to make the recommendations that were best for my business.</p>
    </blockquote>
    <figcaption><strong>Jake</strong>, State Farm agent</figcaption>
  </figure>
 
- <figure class="testimonial reveal" style="--d:0.3s">
+ <figure class="testimonial">
    <blockquote>
      <p>Meeting with Adam at Midwest and Main was so convenient! He really took the time to listen to what we needed for our business. We love the personalized content that was created for us and highly recommend working with him!</p>
    </blockquote>
@@ -829,6 +861,60 @@
   } catch (err) {
     document.querySelectorAll('.reveal').forEach(function (e) { e.classList.remove('reveal'); });
   }
+})();
+</script>
+<script>
+(function () {
+  try {
+    var box = document.querySelector('.testimonials');
+    if (!box) return;
+    var slides = [].slice.call(box.querySelectorAll('.testimonial'));
+    if (slides.length < 2) return;
+    box.classList.add('carousel');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-roledescription', 'carousel');
+    box.setAttribute('aria-label', 'Client reviews');
+    var i = 0, timer = null, paused = false;
+    var ctr = document.createElement('div');
+    ctr.className = 't-controls';
+    ctr.innerHTML = '<button type="button" class="t-prev" aria-label="Previous review">\u2039</button><div class="t-dots"></div><button type="button" class="t-next" aria-label="Next review">\u203A</button>';
+    box.parentNode.insertBefore(ctr, box.nextSibling);
+    var dots = ctr.querySelector('.t-dots');
+    slides.forEach(function (sl, n) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Review ' + (n + 1) + ' of ' + slides.length);
+      d.addEventListener('click', function () { go(n); restart(); });
+      dots.appendChild(d);
+    });
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (sl, k) {
+        sl.classList.toggle('is-active', k === i);
+        sl.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      });
+      [].slice.call(dots.children).forEach(function (d, k) {
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function restart() { clearInterval(timer); if (!still && !paused) timer = setInterval(function () { go(i + 1); }, 9000); }
+    ctr.querySelector('.t-prev').addEventListener('click', function () { go(i - 1); restart(); });
+    ctr.querySelector('.t-next').addEventListener('click', function () { go(i + 1); restart(); });
+    [box, ctr].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { paused = true; clearInterval(timer); });
+      el.addEventListener('mouseleave', function () { paused = false; restart(); });
+      el.addEventListener('focusin', function () { paused = true; clearInterval(timer); });
+      el.addEventListener('focusout', function () { paused = false; restart(); });
+    });
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    }, { passive: true });
+    go(0); restart();
+  } catch (err) { /* reviews stay stacked */ }
 })();
 </script>
 </body>
