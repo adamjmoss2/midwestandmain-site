@@ -402,9 +402,131 @@
   .faq details p { margin: 12px 0 0; color: var(--ink-soft); }
 
   @media (max-width: 640px) { .tier-full { padding: 26px 20px 30px; } }
+
+  /* ---------- Polish ---------- */
+  :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.15 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body, .section-alt { background-image: var(--grain); }
+
+  /* Hero: wheat watermark and highlighted phrase */
+  .hero, .page-hero { position: relative; overflow: hidden; }
+  .hero .wrap, .page-hero .wrap { position: relative; z-index: 1; }
+  .hero-wheat {
+    position: absolute;
+    right: max(0px, calc((100vw - 1040px) / 2 - 30px));
+    bottom: -16px;
+    width: 340px; height: 310px;
+    color: var(--gold);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  @media (max-width: 860px) { .hero-wheat { display: none; } }
+
+  .mark {
+    background-image: linear-gradient(transparent 62%, rgba(192, 138, 46, 0.38) 62%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: markdraw 0.9s 0.5s ease-out forwards;
+  }
+  @keyframes markdraw { to { background-size: 100% 100%; } }
+
+  /* Wheat divider */
+  .wheat-rule {
+    display: flex; align-items: center; gap: 18px;
+    max-width: 1040px; margin: 0 auto; padding: 0 28px;
+    color: var(--gold);
+  }
+  .wheat-rule::before, .wheat-rule::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .wheat-rule svg { width: 22px; height: 48px; flex: none; }
+  .wrap .wheat-rule { padding: 0; margin: 0; }
+  .hero .wheat-rule, .page-hero .wheat-rule { margin-top: 56px; }
+
+  /* Sample post card */
+  .sample-wrap {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px;
+    align-items: center; margin: 0 0 30px;
+  }
+  .sample-wrap .sample-copy h3 { font-size: 1.25rem; color: var(--cream); margin-bottom: 10px; }
+  .sample-wrap .sample-copy p { margin: 0; color: #D9D3C4; }
+  @media (max-width: 760px) { .sample-wrap { grid-template-columns: 1fr; gap: 20px; } }
+  .sample-post { margin: 22px 0 8px; max-width: 520px; }
+  .sample-wrap .sample-post { margin: 0; }
+  .sp-label {
+    display: block; margin: 0 0 8px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .sp-card {
+    background: #fff; color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 8px;
+    padding: 18px 20px 16px;
+    box-shadow: 0 14px 28px -18px rgba(27, 42, 74, 0.45);
+  }
+  .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .sp-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    background: var(--navy); color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+  }
+  .sp-head strong { display: block; font-size: 0.98rem; line-height: 1.25; }
+  .sp-head div span { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+  .sp-card p.sp-text { margin: 0 0 14px; color: var(--ink); font-size: 1rem; line-height: 1.55; max-width: none; }
+  .sp-photo {
+    background: var(--paper-dim); border: 1px dashed rgba(27, 42, 74, 0.3); border-radius: 6px;
+    padding: 12px 14px; font-size: 0.92rem; color: var(--ink-soft);
+  }
+  .sp-photo b {
+    display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--denim); margin-bottom: 3px;
+  }
+  .sp-meta { margin-top: 12px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-soft); }
+  .sp-meta b { color: var(--ink); font-weight: 600; }
+
+  /* Hover touches */
+  .tier, .testimonial, .tier-full, .split > div { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  @media (hover: hover) {
+    .tier:hover, .testimonial:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(27, 42, 74, 0.5); }
+  }
+  .service-row h3::before { transition: background 0.2s ease, transform 0.2s ease; }
+  .service-row:hover h3::before { background: var(--gold); transform: translateY(-2px) rotate(45deg); }
+  .btn-primary, .btn-secondary, .btn-gold { transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+  .btn-primary:hover, .btn-secondary:hover, .btn-gold:hover { transform: translateY(-1px); }
+
+  /* Scroll reveal (only when JavaScript is on) */
+  .js .reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Call bar, phones only */
+  .callbar { display: none; }
+  @media (max-width: 720px) {
+    body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+    .callbar {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      background: var(--navy); color: var(--cream);
+      border-top: 2px solid var(--gold);
+      font-weight: 600; text-decoration: none;
+    }
+    .callbar span { color: var(--gold); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mark { animation: none; background-size: 100% 100%; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .tier, .testimonial, .btn-primary, .btn-secondary, .btn-gold { transition: none; }
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wheat" viewBox="0 0 100 220"><path d="M50 214 V26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 46)"/><ellipse cx="62" cy="46" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 46)"/><ellipse cx="38" cy="64" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 64)"/><ellipse cx="62" cy="64" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 64)"/><ellipse cx="38" cy="82" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 82)"/><ellipse cx="62" cy="82" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 82)"/><ellipse cx="38" cy="100" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 100)"/><ellipse cx="62" cy="100" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 100)"/><ellipse cx="38" cy="118" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 118)"/><ellipse cx="62" cy="118" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 118)"/><ellipse cx="50" cy="22" rx="6" ry="14" fill="currentColor"/><path d="M50 212 C46 194 30 184 12 188 C26 174 44 176 50 190 Z" fill="currentColor"/><path d="M50 204 C54 188 70 178 88 182 C74 168 56 170 50 184 Z" fill="currentColor"/></symbol></svg>
 
 <header>
   <div class="wrap">
@@ -422,14 +544,16 @@
 <main id="top">
 
   <section class="page-hero">
+    <svg class="hero-wheat" aria-hidden="true" viewBox="0 0 340 310"><use href="#wheat" x="14" y="50" width="96" height="211" transform="rotate(-8 62 155)"/><use href="#wheat" x="108" y="0" width="130" height="286"/><use href="#wheat" x="238" y="70" width="88" height="194" transform="rotate(7 282 167)"/></svg>
     <div class="wrap">
-      <h1>Post consistently. Skip the ad spend.</h1>
+      <h1>Post consistently. <span class="mark">Skip the ad spend.</span></h1>
       <p class="lede">Your customers are on Facebook. The problem is not that you have nothing to say. Posting falls to the bottom of the list, so weeks go by with nothing new.</p>
       <p class="lede">Midwest and Main helps local businesses go from sporadic posting to a steady 2 posts a week, planned ahead of time. AI does the drafting from your real business information, and I train you to use it. You stay in control: you review, approve, and post. No Facebook ads required.</p>
       <div class="cta-row">
         <a class="btn-primary" href="#options">See the three options</a>
         <span class="cta-note">The Playbook is free. For the paid options, send a request and I will email you to talk it through.</span>
       </div>
+      <div class="wheat-rule" aria-hidden="true"><svg viewBox="0 0 100 220"><use href="#wheat"/></svg></div>
     </div>
   </section>
 
@@ -499,6 +623,15 @@
         <div class="price-line"><span class="price">$300</span><span class="price-note">One-time payment &middot; 6 months of posts</span></div>
         <p class="sub">52 Facebook posts over 6 months, written for your business: 2 a week, ready to post.</p>
         <p>You fill out one short form. We build your posts from your website, Facebook Page, and Google Business Profile, plus the goals and services you tell us matter most. You add a photo and post. That is your whole job.</p>
+        <figure class="sample-post ">
+          <span class="sp-label">A sample post</span>
+          <div class="sp-card">
+            <div class="sp-head"><span class="sp-avatar" aria-hidden="true">Y</span><div><strong>Your Business Name</strong><span>Example for a local hardware store</span></div></div>
+            <p class="sp-text">Cold snap on the way this weekend. If your outdoor faucets are still hooked up, stop in and grab a cover before Friday. We are open until 3 on Saturday, and the coffee is on.</p>
+            <div class="sp-photo"><b>Photo idea</b>A shelf of faucet covers by the register, price tag showing.</div>
+            <div class="sp-meta"><span><b>Call to action:</b> stop in before Saturday</span><span><b>Post on:</b> Thursday</span></div>
+          </div>
+        </figure>
         <h3>What you get</h3>
         <ul>
           <li>52 Facebook posts over 6 months: ready-to-post captions, 2 posts a week, organized by month. You get them in two batches of 26. The first comes after your intake form. The second comes around week 13, after a short refresh form where you update prices, events, and seasonal changes.</li>
@@ -628,7 +761,8 @@
 
   <section id="contact" class="final-cta section-alt">
     <div class="wrap">
-      <h2>Ready to stop posting at random?</h2>
+      <div class="wheat-rule" aria-hidden="true"><svg viewBox="0 0 100 220"><use href="#wheat"/></svg></div>
+      <h2 style="margin-top:44px">Ready to stop posting at random?</h2>
       <p>Pick the level of help that matches the time you actually have. Start this week with the free Playbook, or let the next 6 months be written for you. Questions before you buy? Email or call me and ask. A short answer now beats the wrong choice later.</p>
       <div class="cta-row">
         <a class="btn-primary" href="#options">See the three options</a>
@@ -652,5 +786,26 @@
     <p class="foot-copy">&copy; 2026 Midwest &amp; Main LLC. All rights reserved.</p>
   </div>
 </footer>
+<a class="callbar" href="tel:+16056598259" aria-label="Call Adam at 605-659-8259">Call Adam <span>605-659-8259</span></a>
+<script>
+(function () {
+  try {
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    function show(e) {
+      e.classList.add('in');
+      setTimeout(function () { e.classList.remove('reveal', 'in'); }, 1300);
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  } catch (err) {
+    document.querySelectorAll('.reveal').forEach(function (e) { e.classList.remove('reveal'); });
+  }
+})();
+</script>
 </body>
 </html>

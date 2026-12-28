@@ -391,9 +391,158 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+  /* ---------- Polish ---------- */
+  :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.15 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body, .section-alt { background-image: var(--grain); }
+
+  /* Hero: wheat watermark and highlighted phrase */
+  .hero, .page-hero { position: relative; overflow: hidden; }
+  .hero .wrap, .page-hero .wrap { position: relative; z-index: 1; }
+  .hero-wheat {
+    position: absolute;
+    right: max(0px, calc((100vw - 1040px) / 2 - 30px));
+    bottom: -16px;
+    width: 340px; height: 310px;
+    color: var(--gold);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  @media (max-width: 860px) { .hero-wheat { display: none; } }
+
+  .mark {
+    background-image: linear-gradient(transparent 62%, rgba(192, 138, 46, 0.38) 62%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: markdraw 0.9s 0.5s ease-out forwards;
+  }
+  @keyframes markdraw { to { background-size: 100% 100%; } }
+
+  /* Wheat divider */
+  .wheat-rule {
+    display: flex; align-items: center; gap: 18px;
+    max-width: 1040px; margin: 0 auto; padding: 0 28px;
+    color: var(--gold);
+  }
+  .wheat-rule::before, .wheat-rule::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .wheat-rule svg { width: 22px; height: 48px; flex: none; }
+  .wrap .wheat-rule { padding: 0; margin: 0; }
+  .hero .wheat-rule, .page-hero .wheat-rule { margin-top: 56px; }
+
+  /* Sample post card */
+  .sample-wrap {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px;
+    align-items: center; margin: 0 0 30px;
+  }
+  .sample-wrap .sample-copy h3 { font-size: 1.25rem; color: var(--cream); margin-bottom: 10px; }
+  .sample-wrap .sample-copy p { margin: 0; color: #D9D3C4; }
+  @media (max-width: 760px) { .sample-wrap { grid-template-columns: 1fr; gap: 20px; } }
+  .sample-post { margin: 22px 0 8px; max-width: 520px; }
+  .sample-wrap .sample-post { margin: 0; }
+  .sp-label {
+    display: block; margin: 0 0 8px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .sp-card {
+    background: #fff; color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 8px;
+    padding: 18px 20px 16px;
+    box-shadow: 0 14px 28px -18px rgba(27, 42, 74, 0.45);
+  }
+  .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .sp-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    background: var(--navy); color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+  }
+  .sp-head strong { display: block; font-size: 0.98rem; line-height: 1.25; }
+  .sp-head div span { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+  .sp-card p.sp-text { margin: 0 0 14px; color: var(--ink); font-size: 1rem; line-height: 1.55; max-width: none; }
+  .sp-photo {
+    background: var(--paper-dim); border: 1px dashed rgba(27, 42, 74, 0.3); border-radius: 6px;
+    padding: 12px 14px; font-size: 0.92rem; color: var(--ink-soft);
+  }
+  .sp-photo b {
+    display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--denim); margin-bottom: 3px;
+  }
+  .sp-meta { margin-top: 12px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-soft); }
+  .sp-meta b { color: var(--ink); font-weight: 600; }
+
+  /* Hover touches */
+  .tier, .testimonial, .tier-full, .split > div { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  @media (hover: hover) {
+    .tier:hover, .testimonial:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(27, 42, 74, 0.5); }
+  }
+  .service-row h3::before { transition: background 0.2s ease, transform 0.2s ease; }
+  .service-row:hover h3::before { background: var(--gold); transform: translateY(-2px) rotate(45deg); }
+  .btn-primary, .btn-secondary, .btn-gold { transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+  .btn-primary:hover, .btn-secondary:hover, .btn-gold:hover { transform: translateY(-1px); }
+
+  /* Scroll reveal (only when JavaScript is on) */
+  .js .reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Call bar, phones only */
+  .callbar { display: none; }
+  @media (max-width: 720px) {
+    body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+    .callbar {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      background: var(--navy); color: var(--cream);
+      border-top: 2px solid var(--gold);
+      font-weight: 600; text-decoration: none;
+    }
+    .callbar span { color: var(--gold); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mark { animation: none; background-size: 100% 100%; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .tier, .testimonial, .btn-primary, .btn-secondary, .btn-gold { transition: none; }
+  }
+
+  /* Work examples */
+  .work-shots { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
+  .work-card { margin: 0; max-width: 580px; }
+  .work-card figcaption {
+    margin: 0 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--denim);
+  }
+  .email-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 20px 22px 18px; font-size: 0.93rem; color: var(--ink);
+    box-shadow: 0 14px 28px -18px rgba(27, 42, 74, 0.45);
+  }
+  .email-card p { margin: 0; }
+  .em-subject {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.1rem;
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+  }
+  .em-sec { margin-top: 14px; margin-bottom: 8px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--denim); }
+  .em-hit { border-left: 3px solid var(--gold); background: rgba(192, 138, 46, 0.1); padding: 10px 12px; border-radius: 0 4px 4px 0; }
+  .em-hit .em-sub { margin-top: 6px; color: var(--ink-soft); font-size: 0.88rem; }
+  .em-list { list-style: none; margin: 0; padding: 0; }
+  .em-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 7px 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+  .em-list .em-price { white-space: nowrap; color: var(--ink); }
+  .em-more { margin-top: 10px; color: var(--ink-soft); font-size: 0.88rem; }
+  .work-img { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 14px 28px -18px rgba(27, 42, 74, 0.45); }
+  .redact { display: inline-block; filter: blur(5px); user-select: none; color: var(--ink); }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wheat" viewBox="0 0 100 220"><path d="M50 214 V26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 46)"/><ellipse cx="62" cy="46" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 46)"/><ellipse cx="38" cy="64" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 64)"/><ellipse cx="62" cy="64" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 64)"/><ellipse cx="38" cy="82" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 82)"/><ellipse cx="62" cy="82" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 82)"/><ellipse cx="38" cy="100" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 100)"/><ellipse cx="62" cy="100" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 100)"/><ellipse cx="38" cy="118" rx="6.5" ry="15" fill="currentColor" transform="rotate(-28 38 118)"/><ellipse cx="62" cy="118" rx="6.5" ry="15" fill="currentColor" transform="rotate(28 62 118)"/><ellipse cx="50" cy="22" rx="6" ry="14" fill="currentColor"/><path d="M50 212 C46 194 30 184 12 188 C26 174 44 176 50 190 Z" fill="currentColor"/><path d="M50 204 C54 188 70 178 88 182 C74 168 56 170 50 184 Z" fill="currentColor"/></symbol></svg>
 
 <header>
   <div class="wrap">
@@ -410,8 +559,9 @@
 <main id="top">
 
   <section class="hero">
+    <svg class="hero-wheat" aria-hidden="true" viewBox="0 0 340 310"><use href="#wheat" x="14" y="50" width="96" height="211" transform="rotate(-8 62 155)"/><use href="#wheat" x="108" y="0" width="130" height="286"/><use href="#wheat" x="238" y="70" width="88" height="194" transform="rotate(7 282 167)"/></svg>
     <div class="wrap">
-      <h1>AI that works for small businesses, built by someone nearby.</h1>
+      <h1>AI that works for small businesses, <span class="mark">built by someone nearby</span>.</h1>
       <p class="lede">
       I come from a family of small business owners, and I think they should get the benefits of AI as much as the big companies do. I build custom tools around how your business runs. You stay in charge of every decision.
     </p>
@@ -420,6 +570,7 @@
         <a class="btn-secondary" href="#posting-packs">Facebook for your business, plus a free guide</a>
       </div>
       <p class="cta-note">The call is a conversation about your business. Thirty minutes, free.</p>
+      <div class="wheat-rule" aria-hidden="true"><svg viewBox="0 0 100 220"><use href="#wheat"/></svg></div>
     </div>
   </section>
 
@@ -431,18 +582,44 @@
         <p>The Facebook options are ready to go. For anything else, we start with a free call about how your business runs, and I build around what we find.</p>
       </div>
       <div class="service-list">
-        <div class="service-row">
+        <div class="service-row reveal">
           <h3>A quote builder for a flagpole company</h3>
           <p>One tool for online orders, in-person quotes, and invoices, built to save the owner time.</p>
         </div>
-        <div class="service-row">
+        <div class="service-row reveal" style="--d:.08s">
           <h3>A daily price email for a bike shop</h3>
           <p>Does the market research each day and emails the owner which of his models are priced high or low, built to save him time.</p>
         </div>
-        <div class="service-row">
+        <div class="service-row reveal" style="--d:.16s">
           <h3>Facebook posting for a local insurance agent</h3>
           <p>Built to help the business grow. One post idea a month, built around local events and holidays, so the page sounds like the town.</p>
         </div>
+      </div>
+
+      <div class="work-shots reveal">
+        <figure class="work-card">
+          <figcaption>An excerpt from a real daily email. Manufacturer names are hidden.</figcaption>
+          <div class="email-card">
+            <p class="em-subject">Bike Central Price Alert</p>
+            <p class="em-sec">Your in-stock items (1)</p>
+            <div class="em-hit">
+              <p><span class="redact" aria-hidden="true">Xxxxxxxx</span> Fold 1 Plus Ebike price changed: was $1,199.00, now $1,299.00 (5 sizes or colors)</p>
+              <p class="em-sub">Fold 1 Plus Electric Blue: 1 in stock. Your price $1,199.00, website now $1,299.00, so you are $100.00 below. Your MSRP $1,499.00.</p>
+            </div>
+            <p class="em-sec">All website changes (12)</p>
+            <ul class="em-list">
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Discover 3 Ebike</span><span class="em-price">$1,899.00 to $1,949.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Tempo Ebike</span><span class="em-price">$1,449.00 to $1,399.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Breeze 1 Cruiser Ebike</span><span class="em-price">$1,799.00 to $1,699.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Nomad 2 Fat Tire Ebike</span><span class="em-price">$1,999.00 to $1,799.00</span></li>
+            </ul>
+            <p class="em-more">and 8 more changes</p>
+          </div>
+        </figure>
+        <figure class="work-card">
+          <figcaption>The quote tool, as a customer sees it. The business name is hidden.</figcaption>
+          <img class="work-img" src="work-quote-tool.jpg" width="820" height="1606" loading="lazy" alt="A phone screen from a flagpole quote tool. It shows a Find your flagpole heading, a bundle offer with a price and an I want the bundle button, and a question asking where the flagpole will go, with a home choice and a business choice.">
+        </figure>
       </div>
     </div>
   </section>
@@ -454,17 +631,17 @@
         <p>Three steps, start to finish. I explain things in plain English.</p>
       </div>
       <div class="steps">
-        <div class="step">
+        <div class="step reveal">
           <span class="num">1</span>
           <h3>Free discovery call</h3>
           <p>We talk about your business, not my pitch. Thirty minutes, no obligation.</p>
         </div>
-        <div class="step">
+        <div class="step reveal" style="--d:.1s">
           <span class="num">2</span>
           <h3>I build your system</h3>
           <p>I build it around what we learn on the call, with tools I already know.</p>
         </div>
-        <div class="step">
+        <div class="step reveal" style="--d:.2s">
           <span class="num">3</span>
           <h3>You get your time back</h3>
           <p>I test it, hand it off, and stay in touch to make sure it keeps working.</p>
@@ -521,20 +698,35 @@
           <p>Drafts waiting for you. You approve, add a photo, and post. A steady 2 posts a week.</p>
         </div>
       </div>
+      <div class="sample-wrap">
+        <div class="sample-copy">
+          <h3>What one finished post looks like</h3>
+          <p>Every post comes with the caption, a photo idea, a call to action, and a suggested day to post. You approve it, add the photo, and post.</p>
+        </div>
+        <figure class="sample-post ">
+          <span class="sp-label">A sample post</span>
+          <div class="sp-card">
+            <div class="sp-head"><span class="sp-avatar" aria-hidden="true">Y</span><div><strong>Your Business Name</strong><span>Example for a local hardware store</span></div></div>
+            <p class="sp-text">Cold snap on the way this weekend. If your outdoor faucets are still hooked up, stop in and grab a cover before Friday. We are open until 3 on Saturday, and the coffee is on.</p>
+            <div class="sp-photo"><b>Photo idea</b>A shelf of faucet covers by the register, price tag showing.</div>
+            <div class="sp-meta"><span><b>Call to action:</b> stop in before Saturday</span><span><b>Post on:</b> Thursday</span></div>
+          </div>
+        </figure>
+      </div>
       <div class="tiers">
-        <div class="tier">
+        <div class="tier reveal">
           <p class="tier-name">Do it yourself</p>
           <h3>The Local Visibility Playbook</h3>
           <div class="price">Free <small>with your email</small></div>
           <p>A plain-English guide to planning 2 Facebook posts a week with AI. <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1PXtB4YjIx2qpEvimrWcnWcesizAQWuNYJzfCatDUykvsEA/viewform" target="_blank" rel="noopener">Get the free PDF.</a></p>
         </div>
-        <div class="tier">
+        <div class="tier reveal" style="--d:.1s">
           <p class="tier-name">Written for you</p>
           <h3>Facebook, Written for You</h3>
           <div class="price">$300 <small>one-time</small></div>
           <p>52 Facebook posts over 6 months, written for your business.</p>
         </div>
-        <div class="tier featured">
+        <div class="tier featured reveal" style="--d:.2s">
           <span class="tag">Best value</span>
           <p class="tier-name">Set up with you</p>
           <h3>Guided Sprint</h3>
@@ -576,7 +768,8 @@
 
   <section id="contact" class="final-cta">
     <div class="wrap">
-      <h2>Discovery calls are always free.</h2>
+      <div class="wheat-rule" aria-hidden="true"><svg viewBox="0 0 100 220"><use href="#wheat"/></svg></div>
+      <h2 style="margin-top:44px">Discovery calls are always free.</h2>
       <p>Tell me what eats up your week. If I can help, we will set up a call. If I can't, I will say so.</p>
       <div class="cta-row">
         <a class="btn-primary" href="mailto:adam@midwestandmain.com">Email adam@midwestandmain.com</a>
@@ -599,5 +792,26 @@
     <p class="foot-copy">&copy; 2026 Midwest &amp; Main LLC. All rights reserved.</p>
   </div>
 </footer>
+<a class="callbar" href="tel:+16056598259" aria-label="Call Adam at 605-659-8259">Call Adam <span>605-659-8259</span></a>
+<script>
+(function () {
+  try {
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    function show(e) {
+      e.classList.add('in');
+      setTimeout(function () { e.classList.remove('reveal', 'in'); }, 1300);
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  } catch (err) {
+    document.querySelectorAll('.reveal').forEach(function (e) { e.classList.remove('reveal'); });
+  }
+})();
+</script>
 </body>
 </html>
