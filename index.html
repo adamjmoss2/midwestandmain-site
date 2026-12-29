@@ -436,8 +436,10 @@
     display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px;
     align-items: center; margin: 0 0 30px;
   }
-  .sample-wrap .sample-copy h3 { font-size: 1.25rem; color: var(--cream); margin-bottom: 10px; }
-  .sample-wrap .sample-copy p { margin: 0; color: #D9D3C4; }
+  .sample-wrap .sample-copy h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 10px; }
+  .sample-wrap .sample-copy p { margin: 0; color: var(--ink-soft); }
+  #example .sp-label { color: var(--rust); }
+  #example .sample-wrap { margin: 0; }
   @media (max-width: 760px) { .sample-wrap { grid-template-columns: 1fr; gap: 20px; } }
   .sample-post { margin: 22px 0 8px; max-width: 520px; }
   .sample-wrap .sample-post { margin: 0; }
@@ -446,32 +448,6 @@
     font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--gold);
   }
-  .sp-card {
-    background: #fff; color: var(--ink);
-    border: 1px solid var(--rule); border-radius: 8px;
-    padding: 18px 20px 16px;
-    box-shadow: 0 14px 28px -18px rgba(27, 42, 74, 0.45);
-  }
-  .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .sp-avatar {
-    width: 40px; height: 40px; border-radius: 50%; flex: none;
-    background: var(--navy); color: var(--cream);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Fraunces', Georgia, serif; font-weight: 600;
-  }
-  .sp-head strong { display: block; font-size: 0.98rem; line-height: 1.25; }
-  .sp-head div span { display: block; font-size: 0.82rem; color: var(--ink-soft); }
-  .sp-card p.sp-text { margin: 0 0 14px; color: var(--ink); font-size: 1rem; line-height: 1.55; max-width: none; }
-  .sp-photo {
-    background: var(--paper-dim); border: 1px dashed rgba(27, 42, 74, 0.3); border-radius: 6px;
-    padding: 12px 14px; font-size: 0.92rem; color: var(--ink-soft);
-  }
-  .sp-photo b {
-    display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--denim); margin-bottom: 3px;
-  }
-  .sp-meta { margin-top: 12px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-soft); }
-  .sp-meta b { color: var(--ink); font-weight: 600; }
 
   /* Hover touches */
   .tier, .testimonial, .tier-full, .split > div { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -601,8 +577,8 @@
 <header>
   <div class="wrap">
     <a href="#top" class="wordmark"><img src="mm-logo.png" alt="Midwest & Main: Custom AI Solutions for Small Business" style="width:520px;max-width:100%;height:auto;display:block;"></a>    <nav>
-      <a href="#services">Services</a>
       <a href="#how">How it works</a>
+      <a href="#services">Services</a>
       <a href="#posting-packs">Your Facebook</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -626,56 +602,6 @@
       </div>
       <p class="cta-note">The call is a conversation about your business. Thirty minutes, free.</p>
       <div class="wheat-rule" aria-hidden="true"><svg viewBox="0 0 220 100"><use href="#wheat" width="100" height="220" transform="translate(220 0) rotate(90)"/></svg></div>
-    </div>
-  </section>
-
-  <section id="services" class="section-alt">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Custom AI solutions</span>
-        <h2>Recent work</h2>
-        <p>The Facebook options are ready to go. For anything else, we start with a free call about how your business runs, and I build around what we find.</p>
-      </div>
-      <div class="service-list">
-        <div class="service-row reveal">
-          <h3>A quote builder for a flagpole company</h3>
-          <p>One tool for online orders, in-person quotes, and invoices, built to save the owner time.</p>
-        </div>
-        <div class="service-row reveal" style="--d:.08s">
-          <h3>A daily price email for a bike shop</h3>
-          <p>Does the market research each day and emails the owner which of his models are priced high or low, built to save him time.</p>
-        </div>
-        <div class="service-row reveal" style="--d:.16s">
-          <h3>Facebook posting for a local insurance agent</h3>
-          <p>Built to help the business grow. Two posts a week, with plenty tied to the local events and holidays in your town.</p>
-        </div>
-      </div>
-
-      <div class="work-shots reveal">
-        <figure class="work-card">
-          <figcaption>An excerpt from a real daily email. Manufacturer names are hidden.</figcaption>
-          <div class="email-card">
-            <p class="em-subject">Price Alert</p>
-            <p class="em-sec">Your in-stock items (1)</p>
-            <div class="em-hit">
-              <p><span class="redact" aria-hidden="true">Xxxxxxxx</span> Fold 1 Plus Ebike price changed: was $1,199.00, now $1,299.00 (5 sizes or colors)</p>
-              <p class="em-sub">Fold 1 Plus Electric Blue: 1 in stock. Your price $1,199.00, website now $1,299.00, so you are $100.00 below. Your MSRP $1,499.00.</p>
-            </div>
-            <p class="em-sec">All website changes (12)</p>
-            <ul class="em-list">
-              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Discover 3 Ebike</span><span class="em-price">$1,899.00 to $1,949.00</span></li>
-              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Tempo Ebike</span><span class="em-price">$1,449.00 to $1,399.00</span></li>
-              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Breeze 1 Cruiser Ebike</span><span class="em-price">$1,799.00 to $1,699.00</span></li>
-              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Nomad 2 Fat Tire Ebike</span><span class="em-price">$1,999.00 to $1,799.00</span></li>
-            </ul>
-            <p class="em-more">and 8 more changes</p>
-          </div>
-        </figure>
-        <figure class="work-card">
-          <figcaption>The quote tool, as a customer sees it. The business name is hidden.</figcaption>
-          <img class="work-img" src="work-quote-tool.jpg" width="820" height="1606" loading="lazy" alt="A phone screen from a flagpole quote tool. It shows a Find your flagpole heading, a bundle offer with a price and an I want the bundle button, and a question asking where the flagpole will go, with a home choice and a business choice.">
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -736,6 +662,74 @@
     </div>
   </section>
 
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Custom AI solutions</span>
+        <h2>Recent work</h2>
+        <p>The Facebook options are ready to go. For anything else, we start with a free call about how your business runs, and I build around what we find.</p>
+      </div>
+      <div class="service-list">
+        <div class="service-row reveal">
+          <h3>A quote builder for a flagpole company</h3>
+          <p>One tool for online orders, in-person quotes, and invoices, built to save the owner time.</p>
+        </div>
+        <div class="service-row reveal" style="--d:.08s">
+          <h3>A daily price email for a bike shop</h3>
+          <p>Does the market research each day and emails the owner which of his models are priced high or low, built to save him time.</p>
+        </div>
+        <div class="service-row reveal" style="--d:.16s">
+          <h3>Facebook posting for a local insurance agent</h3>
+          <p>Built to help the business grow. Two posts a week, with plenty tied to the local events and holidays in your town.</p>
+        </div>
+      </div>
+
+      <div class="work-shots reveal">
+        <figure class="work-card">
+          <figcaption>An excerpt from a real daily email. Manufacturer names are hidden.</figcaption>
+          <div class="email-card">
+            <p class="em-subject">Price Alert</p>
+            <p class="em-sec">Your in-stock items (1)</p>
+            <div class="em-hit">
+              <p><span class="redact" aria-hidden="true">Xxxxxxxx</span> Fold 1 Plus Ebike price changed: was $1,199.00, now $1,299.00 (5 sizes or colors)</p>
+              <p class="em-sub">Fold 1 Plus Electric Blue: 1 in stock. Your price $1,199.00, website now $1,299.00, so you are $100.00 below. Your MSRP $1,499.00.</p>
+            </div>
+            <p class="em-sec">All website changes (12)</p>
+            <ul class="em-list">
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Discover 3 Ebike</span><span class="em-price">$1,899.00 to $1,949.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Tempo Ebike</span><span class="em-price">$1,449.00 to $1,399.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Breeze 1 Cruiser Ebike</span><span class="em-price">$1,799.00 to $1,699.00</span></li>
+              <li><span><span class="redact" aria-hidden="true">Xxxxxxxx</span> Nomad 2 Fat Tire Ebike</span><span class="em-price">$1,999.00 to $1,799.00</span></li>
+            </ul>
+            <p class="em-more">and 8 more changes</p>
+          </div>
+        </figure>
+        <figure class="work-card">
+          <figcaption>The quote tool, as a customer sees it. The business name is hidden.</figcaption>
+          <img class="work-img" src="work-quote-tool.jpg" width="820" height="1606" loading="lazy" alt="A phone screen from a flagpole quote tool. It shows a Find your flagpole heading, a bundle offer with a price and an I want the bundle button, and a question asking where the flagpole will go, with a home choice and a business choice.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="example" class="section-alt">
+    <div class="wrap">
+      <div class="sample-wrap reveal">
+        <div class="sample-copy">
+          <h3>What one finished post looks like</h3>
+          <p>This is a post from our own Facebook page. Every post is written for your business, with a photo idea to go with it. You approve it, add the photo, and post.</p>
+        </div>
+        <figure class="sample-post fb-embed">
+          <span class="sp-label">From our Facebook page</span>
+          <div class="fb-frame">
+            <iframe class="fb-iframe" title="A post from the Midwest and Main Facebook page" data-src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FMidwestAndMainLLC%2Fposts%2Fpfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl&show_text=true" width="500" height="736" loading="lazy" scrolling="no" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+            <noscript><a href="https://www.facebook.com/MidwestAndMainLLC/posts/pfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl" target="_blank" rel="noopener">See the post on Facebook</a></noscript>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="posting-packs" class="packs">
     <div class="wrap">
       <div class="section-head reveal">
@@ -754,19 +748,6 @@
         </div>
       </div>
 
-      <div class="sample-wrap reveal">
-        <div class="sample-copy">
-          <h3>What one finished post looks like</h3>
-          <p>This is a post from our own Facebook page. Every post is written for your business, with a photo idea to go with it. You approve it, add the photo, and post.</p>
-        </div>
-        <figure class="sample-post fb-embed">
-          <span class="sp-label">From our Facebook page</span>
-          <div class="fb-frame">
-            <iframe class="fb-iframe" title="A post from the Midwest and Main Facebook page" data-src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FMidwestAndMainLLC%2Fposts%2Fpfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl&show_text=true" width="500" height="736" loading="lazy" scrolling="no" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
-            <noscript><a href="https://www.facebook.com/MidwestAndMainLLC/posts/pfbid0f2r7ooMgyZP9rjJPiK8nhd6dtDgWws6ufPvFU3besDnaMZjSonhrna2iiHS35oThl" target="_blank" rel="noopener">See the post on Facebook</a></noscript>
-          </div>
-        </figure>
-      </div>
       <div class="tiers">
         <div class="tier reveal">
           <p class="tier-name">Do it yourself</p>
