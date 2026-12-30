@@ -172,7 +172,7 @@
   }
   .btn-gold:hover { background: #D69A38; border-color: #D69A38; }
 
-  .cta-note { margin: 14px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+  .cta-note { margin: 14px 0 0; font-size: 0.92rem; color: var(--ink-soft); font-style: italic; }
 
   /* ---------- Posting packs band ---------- */
   .packs { background: var(--navy); color: var(--cream); }
@@ -183,7 +183,8 @@
     margin-bottom: 10px;
     font-size: 0.82rem;
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--gold);
   }
   .tiers {
@@ -208,17 +209,18 @@
     color: var(--navy);
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     padding: 4px 10px;
     border-radius: 3px;
   }
-  .tier .tier-name { font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: var(--denim); margin: 0 0 6px; }
+  .tier .tier-name { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--denim); margin: 0 0 6px; }
   .tier h3 { font-size: 1.35rem; margin-bottom: 10px; }
   .tier .price { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 600; color: var(--navy); line-height: 1; }
   .tier .price small { font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); margin-left: 4px; }
   .tier p { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.98rem; }
   .packs-cta { margin-top: 36px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .packs-note { font-size: 0.92rem; color: #D9D3C4; }
+  .packs-note { font-size: 0.92rem; color: #D9D3C4; font-style: italic; }
 
   @media (max-width: 860px) {
     .tiers { grid-template-columns: 1fr; gap: 28px; }
@@ -354,10 +356,10 @@
   .tier-full .tag {
     position: absolute; top: -14px; right: 24px;
     background: var(--gold); color: var(--navy);
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
     padding: 4px 10px; border-radius: 3px;
   }
-  .tier-full .tier-name { font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: var(--denim); margin: 0 0 6px; }
+  .tier-full .tier-name { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--denim); margin: 0 0 6px; }
   .tier-full h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
   .tier-full .price-line { margin-top: 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .tier-full .price { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 600; color: var(--navy); line-height: 1; }
@@ -368,7 +370,7 @@
   .tier-full ul { margin: 0; padding-left: 20px; max-width: 70ch; color: var(--ink-soft); }
   .tier-full li { margin-bottom: 8px; }
   .tier-full .best { margin-top: 22px; color: var(--ink); }
-  .tier-full .small { font-size: 0.95rem; }
+  .tier-full .small { font-size: 0.95rem; font-style: italic; }
   .tier-full .btn-row { margin-top: 26px; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
@@ -392,7 +394,7 @@
   .plain-list { margin: 18px 0 0; padding-left: 20px; max-width: 66ch; color: var(--ink-soft); }
   .plain-list li { margin-bottom: 10px; }
   .plain-list strong { color: var(--ink); }
-  .note { margin-top: 22px; max-width: 66ch; color: var(--ink-soft); }
+  .note { margin-top: 22px; max-width: 66ch; color: var(--ink-soft); font-style: italic; }
 
   .faq { max-width: 70ch; border-top: 1px solid var(--rule); }
   .faq details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
@@ -452,7 +454,7 @@
   .sample-wrap .sample-post { margin: 0; }
   .sp-label {
     display: block; margin: 0 0 8px;
-    font-size: 0.78rem; font-weight: 600; letter-spacing: 0;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--gold);
   }
 
@@ -522,7 +524,7 @@
   <section class="page-hero">
     <svg class="hero-wheat" aria-hidden="true" viewBox="0 0 340 310"><g transform="translate(70 8) rotate(-5)"><use href="#wheat" width="100" height="220" transform="translate(220 0) rotate(90)"/></g><g transform="translate(16 96) scale(1.2)"><use href="#wheat" width="100" height="220" transform="translate(220 0) rotate(90)"/></g><g transform="translate(60 205) rotate(4)"><use href="#wheat" width="100" height="220" transform="translate(220 0) rotate(90)"/></g></svg>
     <div class="wrap">
-      <h1>Post consistently. <span class="mark">Skip the ad spend</span></h1>
+      <h1>Post consistently. <span class="mark">Skip the ad spend.</span></h1>
       <p class="lede">Your customers are on Facebook. The problem is not that you have nothing to say. Posting falls to the bottom of the list, so weeks go by with nothing new.</p>
       <p class="lede">Midwest and Main helps local businesses go from sporadic posting to a steady 2 posts a week, planned ahead of time. You can have the posts written for you, or get the posts plus help setting up your replies. You stay in control: you review, approve, and post. No Facebook ads required.</p>
       <div class="cta-row">
@@ -536,7 +538,7 @@
   <section>
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>AI does the drafting. You stay in charge</h2>
+        <h2>AI does the drafting. You stay in charge.</h2>
         <p>AI takes the slow part of Facebook posting off your plate. A person approves the exact wording of every post and reply before anything goes out. Nothing posts on its own.</p>
       </div>
       <div class="split">
